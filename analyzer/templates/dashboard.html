@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📊 My AI Dashboard</h2>
+
+<!-- KPI CARDS -->
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card-box text-center">
+            <h1>📊</h1>
+            <h5>Total Reviews</h5>
+            <h2>{{ total }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box text-center">
+            <h1>😊</h1>
+            <h5>Positive</h5>
+            <h2>{{ positive }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box text-center">
+            <h1>😡</h1>
+            <h5>Negative</h5>
+            <h2>{{ negative }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box text-center">
+            <h1>😐</h1>
+            <h5>Neutral</h5>
+            <h2>{{ neutral }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- CHART SECTION -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="card-box mt-4">
+
+    <h3 class="mb-4 text-center">
+        📈 Sentiment Analytics
+    </h3>
+
+    <canvas id="pieChart" height="120"></canvas>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('pieChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: ['Positive', 'Negative', 'Neutral'],
+
+        datasets: [{
+
+            data: [
+                {{ positive }},
+                {{ negative }},
+                {{ neutral }}
+            ],
+
+            backgroundColor: [
+                '#22c55e',
+                '#ef4444',
+                '#f59e0b'
+            ],
+
+            borderWidth: 2
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        animation: {
+            animateRotate: true,
+            duration: 2000
+        },
+
+        plugins: {
+
+            legend: {
+                labels: {
+                    color: 'white',
+                    font: {
+                        size: 14
+                    }
+                }
+            }
+        }
+    }
+});
+
+</script>
+
+<!-- MODEL ACCURACY SECTION -->
+<div class="card-box mt-4">
+
+    <h3 class="mb-4 text-center">
+        🤖 Model Accuracy Comparison
+    </h3>
+
+    <div class="row text-center">
+
+        <div class="col-md-6">
+
+            <div class="card-box">
+
+                <h1>🧠</h1>
+
+                <h4>BERT Model</h4>
+
+                <h2>{{ bert_accuracy }}%</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card-box">
+
+                <h1>⚙️</h1>
+
+                <h4>SVM Model</h4>
+
+                <h2>{{ svm_accuracy }}%</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <canvas id="accuracyChart" height="100"></canvas>
+
+</div>
+
+<script>
+
+const accuracyCtx = document.getElementById('accuracyChart');
+
+new Chart(accuracyCtx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: ['BERT', 'SVM'],
+
+        datasets: [{
+
+            label: 'Accuracy %',
+
+            data: [
+                {{ bert_accuracy }},
+                {{ svm_accuracy }}
+            ],
+
+            backgroundColor: [
+                '#2563eb',
+                '#22c55e'
+            ],
+
+            borderRadius: 10
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                labels: {
+                    color: 'white'
+                }
+            }
+        },
+
+        scales: {
+
+            y: {
+                beginAtZero: true,
+                max: 100,
+
+                ticks: {
+                    color: 'white'
+                },
+
+                grid: {
+                    color: '#334155'
+                }
+            },
+
+            x: {
+
+                ticks: {
+                    color: 'white'
+                },
+
+                grid: {
+                    color: '#334155'
+                }
+            }
+        }
+    }
+});
+
+</script>
+
+<!-- RECENT ACTIVITY -->
+<div class="card-box mt-4">
+
+    <h3 class="mb-4">🕒 Recent Predictions</h3>
+
+    <table class="table table-dark table-striped">
+
+        <tr>
+            <th>Review</th>
+            <th>Sentiment</th>
+            <th>Confidence</th>
+            <th>Model</th>
+        </tr>
+
+        {% for r in recent %}
+        <tr>
+            <td>{{ r.review_text|truncatechars:50 }}</td>
+            <td>{{ r.sentiment }}</td>
+            <td>{{ r.confidence }}</td>
+            <td>{{ r.model_used }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

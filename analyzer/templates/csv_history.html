@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>📁 CSV Upload Analytics</h2>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% for item in upload_data %}
+
+<div class="card-box">
+
+    <h4>📄 File: {{ item.upload.file_name }}</h4>
+    <p>Uploaded: {{ item.upload.uploaded_at }}</p>
+
+    <!-- SMALLER PIE CHART -->
+    <div style="width:250px; height:250px;">
+        <canvas id="chart{{ forloop.counter }}"></canvas>
+    </div>
+
+    <script>
+        new Chart(document.getElementById("chart{{ forloop.counter }}"), {
+            type: 'pie',
+            data: {
+                labels: ['Positive', 'Negative', 'Neutral'],
+                datasets: [{
+                    data: [
+                        {{ item.data.Positive }},
+                        {{ item.data.Negative }},
+                        {{ item.data.Neutral }}
+                    ],
+                    backgroundColor: ['green', 'red', 'orange']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+
+    <br>
+
+    <!-- SUMMARY TABLE -->
+    <h5>📊 Summary</h5>
+    <table class="table table-dark table-bordered">
+        <tr>
+            <th>Sentiment</th>
+            <th>Count</th>
+        </tr>
+        <tr><td>Positive</td><td>{{ item.data.Positive }}</td></tr>
+        <tr><td>Negative</td><td>{{ item.data.Negative }}</td></tr>
+        <tr><td>Neutral</td><td>{{ item.data.Neutral }}</td></tr>
+    </table>
+
+    <!-- 📌 DETAILED DATA TABLE -->
+    <h5>📜 Detailed Predictions</h5>
+
+    <table class="table table-dark table-striped">
+        <tr>
+            <th>Review</th>
+            <th>Sentiment</th>
+            <th>Confidence</th>
+        </tr>
+
+        {% for p in item.predictions %}
+        <tr>
+            <td>{{ p.review_text|truncatechars:60 }}</td>
+            <td>{{ p.sentiment }}</td>
+            <td>{{ p.confidence }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

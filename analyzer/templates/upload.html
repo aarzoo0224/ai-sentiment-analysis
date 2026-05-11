@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>📁 Upload CSV File</h2>
+
+<div class="card-box">
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="file" name="csv_file" class="form-control">
+
+    <br>
+
+    <button class="btn btn-primary w-100">
+        Upload & Analyze
+    </button>
+</form>
+
+</div>
+
+{% if results %}
+
+<div class="card-box mt-3">
+
+<table class="table table-dark table-striped">
+
+<tr>
+    <th>Review</th>
+    <th>Sentiment</th>
+    <th>Confidence</th>
+</tr>
+
+{% for r in results %}
+<tr>
+    <td>{{ r.text }}</td>
+    <td>{{ r.sentiment }}</td>
+    <td>{{ r.confidence }}</td>
+</tr>
+{% endfor %}
+
+</table>{% if download_ready %}
+
+<a href="/download-csv/"
+   class="btn btn-success mt-3 w-100">
+
+    ⬇ Download Analyzed CSV
+
+</a>
+
+{% endif %}
+</div>
+
+{% endif %}
+
+{% endblock %}

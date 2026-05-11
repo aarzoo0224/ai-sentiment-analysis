@@ -1,0 +1,119 @@
+body{
+    background:#0f172a;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar{
+    min-height:100vh;
+    background:linear-gradient(180deg,#111827,#1e293b);
+    padding:20px;
+    box-shadow:2px 0 10px rgba(0,0,0,0.3);
+}
+
+/* LOGO */
+.sidebar h3{
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+/* NAVIGATION */
+.nav-link{
+    color:white;
+    margin:10px 0;
+    padding:12px;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.nav-link:hover{
+    background:#2563eb;
+    transform:translateX(5px);
+}
+
+/* MAIN CONTENT */
+.main{
+    padding:25px;
+}
+
+/* CARDS */
+.card-box{
+    background:#1e293b;
+    border-radius:20px;
+    padding:25px;
+    margin:15px 0;
+    box-shadow:0 4px 15px rgba(0,0,0,0.25);
+    transition:0.3s;
+}
+
+.card-box:hover{
+    transform:translateY(-5px);
+}
+
+/* BUTTONS */
+.btn-primary{
+    border:none;
+    border-radius:10px;
+    padding:10px;
+    font-weight:600;
+}
+
+/* INPUTS */
+.form-control{
+    background:#0f172a;
+    border:1px solid #334155;
+    color:white;
+}
+
+.form-control:focus{
+    background:#0f172a;
+    color:white;
+    border-color:#2563eb;
+    box-shadow:none;
+}
+
+/* TABLES */
+table{
+    border-radius:15px;
+    overflow:hidden;
+}
+
+/* TOPBAR */
+.topbar{
+    margin-bottom:25px;
+}
+
+/* LOGIN BUTTON */
+.btn-login{
+    background:#2563eb;
+    color:white;
+    padding:8px 15px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+/* LOGOUT BUTTON */
+.btn-logout{
+    background:red;
+    color:white;
+    padding:8px 15px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:10px;
+}
+
+textarea::placeholder,
+input::placeholder{
+    color:#94a3b8 !important;
+    opacity:1 !important;
+}
